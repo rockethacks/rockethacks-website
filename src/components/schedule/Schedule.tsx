@@ -9,7 +9,7 @@ const terminal = localFont({ src: "../../app/fonts/terminal-grotesque.ttf" });
 const scheduleData = [
   {
     day: "Saturday",
-    date: "February 27",
+    date: "March 20",
     events: [
       {
         name: "Hacker Check-In",
@@ -82,7 +82,7 @@ const scheduleData = [
   },
   {
     day: "Sunday",
-    date: "February 28",
+    date: "March 21",
     events: [
       {
         name: "Breakfast",
