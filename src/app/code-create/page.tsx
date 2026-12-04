@@ -88,7 +88,7 @@ export default function CodeCreatePage() {
                   <div className="rounded-xl border border-white/10 bg-white/5 p-3">
                     <FaCalendarAlt className="mx-auto mb-2 text-rh-yellow" aria-hidden="true" />
                     <p className={`${terminal.className} text-xs uppercase tracking-wider text-rh-white/60`}>Date</p>
-                    <p className="mt-1 text-sm font-semibold text-rh-white">February 27, 2027</p>
+                    <p className="mt-1 text-sm font-semibold text-rh-white">March 20, 2027</p>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-white/5 p-3">
                     <FaClock className="mx-auto mb-2 text-rh-yellow" aria-hidden="true" />
