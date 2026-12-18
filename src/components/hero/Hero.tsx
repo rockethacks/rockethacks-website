@@ -1,10 +1,34 @@
 "use client";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { alegreyaSansSC, josefinSans } from "../../app/fonts/fonts";
+import { createClient } from "@/lib/supabase/client";
 
 export default function Hero() {
+  const [applicationsOpen, setApplicationsOpen] = useState<boolean | null>(null);
+  const [applyHref, setApplyHref] = useState("/signup");
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    async function checkStatus() {
+      const { data, error } = await supabase.rpc("is_applications_open");
+      if (error || typeof data !== "boolean") {
+        setApplicationsOpen(false);
+        return;
+      }
+      setApplicationsOpen(data);
+
+      if (data) {
+        const { data: { user } } = await supabase.auth.getUser();
+        setApplyHref(user ? "/apply" : "/signup");
+      }
+    }
+
+    checkStatus();
+  }, []);
+
   return (
     <div className="pt-24 sm:pt-20">
       {/* Spacer for fixed navbar - increased for smaller screens */}
@@ -73,9 +97,22 @@ export default function Hero() {
                   fontSize: "clamp(1rem, 2.5vw, 1.5rem)",
                 }}
               >
-                <p className="font-semibold text-rh-yellow/90">
-                  Registration opens soon.
-                </p>
+                {applicationsOpen === true ? (
+                  <Link
+                    href={applyHref}
+                    className={`${josefinSans.className} inline-flex items-center gap-2 px-8 py-3 rounded-xl font-bold text-[#0B1A12] bg-[#A3D977] hover:bg-[#8FC65E] active:bg-[#7AB550] transition-colors duration-200 shadow-lg`}
+                    style={{ fontSize: "clamp(1rem, 2.5vw, 1.4rem)" }}
+                  >
+                    Apply Now
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5 flex-shrink-0">
+                      <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
+                    </svg>
+                  </Link>
+                ) : (
+                  <p className="font-semibold text-rh-yellow/90">
+                    Registration opens soon.
+                  </p>
+                )}
                 <p
                   className="text-rh-white/80"
                   style={{ fontSize: "clamp(0.875rem, 2.5vw, 1.25rem)" }}
