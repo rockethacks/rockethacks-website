@@ -28,20 +28,23 @@ const nextConfig = {
     },
   },
   
-  // Image optimizations - CRITICAL FOR PERFORMANCE
+  // Image optimizations
+  // SECURITY HOTFIX (2027-security-hotfix): image optimization is disabled while
+  // Next.js 14.x carries unpatched RCEs in the image optimization pipeline
+  // (GHSA-2464-fhr4-w9xw, GHSA-2xp9-vwfh-vxw4). Restore after upgrading to >=15.5.28.
   images: {
-    unoptimized: false, // Enable Next.js image optimization
+    unoptimized: true, // Disables /_next/image optimizer endpoint entirely
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'rockethacks.org',
       },
     ],
-    formats: ['image/avif', 'image/webp'], // Modern formats for better compression
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920], // Responsive image sizes
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384], // Icon and small image sizes
-    minimumCacheTTL: 60 * 60 * 24 * 365, // Cache images for 1 year
-    dangerouslyAllowSVG: true,
+    formats: ['image/webp'], // AVIF removed: GHSA-2xp9-vwfh-vxw4
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    minimumCacheTTL: 60 * 60 * 24 * 365,
+    dangerouslyAllowSVG: false, // GHSA-2464-fhr4-w9xw
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   

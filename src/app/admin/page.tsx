@@ -209,7 +209,7 @@ export default function AdminPage() {
 
   if (loading) {
     return (
-      <div className="py-12 text-center text-white text-xl">Loading applications...</div>
+      <div className="py-12 text-center text-[#A0B4A5] text-xl">Loading applications...</div>
     );
   }
 
@@ -217,7 +217,7 @@ export default function AdminPage() {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-bold text-white">Applicants</h2>
-        <p className="text-sm text-gray-400 mt-1">
+        <p className="text-sm text-[#A0B4A5] mt-1">
           Manage RocketHacks 2027 applications
         </p>
       </div>
@@ -228,7 +228,7 @@ export default function AdminPage() {
             {stats.map((stat: any) => (
               <div
                 key={stat.status}
-                className="bg-white/5 backdrop-blur-lg rounded-xl border border-white/10 p-6"
+                className="bg-[#14271C] rounded-xl border border-[#294536] p-6"
               >
                 <div
                   className={`inline-block px-3 py-1 rounded-lg text-sm font-semibold uppercase mb-2 ${getStatusColor(stat.status)}`}
@@ -238,21 +238,21 @@ export default function AdminPage() {
                 <div className="text-3xl font-bold text-white">
                   {stat.count}
                 </div>
-                <div className="text-sm text-gray-400 mt-2">
+                <div className="text-sm text-[#A0B4A5] mt-2">
                   {stat.first_time_hackers} first-timers
                 </div>
               </div>
             ))}
             {/* RSVP Card */}
             {applications.length > 0 && (
-              <div className="bg-white/5 backdrop-blur-lg rounded-xl border border-white/10 p-6">
+              <div className="bg-[#14271C] rounded-xl border border-[#294536] p-6">
                 <div className="inline-block px-3 py-1 rounded-lg text-sm font-semibold uppercase mb-2 bg-purple-500/20 text-purple-400">
                   RSVP
                 </div>
                 <div className="text-3xl font-bold text-white">
                   {calculateRsvpStats().count}
                 </div>
-                <div className="text-sm text-gray-400 mt-2">
+                <div className="text-sm text-[#A0B4A5] mt-2">
                   {calculateRsvpStats().first_time_hackers} first-timers
                 </div>
               </div>
@@ -261,19 +261,19 @@ export default function AdminPage() {
         )}
 
         {/* Controls */}
-        <div className="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-6 mb-6">
+        <div className="bg-[#14271C] rounded-2xl border border-[#294536] p-6 mb-6">
           <div className="flex flex-col md:flex-row gap-4 items-center">
             <input
               type="text"
               placeholder="Search by name, email, or school..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="flex-1 px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 px-4 py-2 bg-[#0B1A12] border border-[#294536] rounded-lg text-[#E7EFE9] placeholder-[#A0B4A5] focus:outline-none focus:ring-2 focus:ring-[#A3D977]"
             />
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 [&>option]:bg-[#0a1628] [&>option]:text-white"
+              className="px-4 py-2 bg-[#0B1A12] border border-[#294536] rounded-lg text-[#E7EFE9] focus:outline-none focus:ring-2 focus:ring-[#A3D977] [&>option]:bg-[#0B1A12] [&>option]:text-[#E7EFE9]"
             >
               <option value="all">All Applications</option>
               <option value="pending">Pending</option>
@@ -283,23 +283,23 @@ export default function AdminPage() {
             </select>
             <button
               onClick={exportToExcel}
-              className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-all duration-200"
+              className="px-6 py-2 bg-[#A3D977] hover:bg-[#8FC65E] text-[#0B1A12] font-semibold rounded-lg transition-all duration-200"
             >
               Export Excel
             </button>
           </div>
-          <div className="mt-4 text-sm text-gray-400">
+          <div className="mt-4 text-sm text-[#A0B4A5]">
             Showing {filteredApplications.length} of {applications.length}{" "}
             applications
           </div>
         </div>
 
         {/* Applications Table */}
-        <div className="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 overflow-hidden">
+        <div className="bg-[#14271C] rounded-2xl border border-[#294536] overflow-hidden">
           <div className="overflow-y-auto custom-scrollbar max-h-[600px]">
             <table className="w-full">
-              <thead className="bg-white/5">
-                <tr className="text-left text-gray-400 text-sm uppercase tracking-wider">
+              <thead className="bg-[#101F17]">
+                <tr className="text-left text-[#A0B4A5] text-sm uppercase tracking-wider">
                   <th className="px-6 py-4">Name</th>
                   <th className="px-6 py-4">School</th>
                   <th className="px-6 py-4">Major</th>
@@ -309,20 +309,20 @@ export default function AdminPage() {
                   <th className="px-6 py-4">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10">
+              <tbody className="divide-y divide-[#294536]">
                 {filteredApplications.map((app) => (
                   <tr
                     key={app.id}
-                    className="text-white hover:bg-white/5 transition-colors"
+                    className="text-[#E7EFE9] hover:bg-[#1D3528] transition-colors"
                   >
                     <td className="px-6 py-4">
                       <div className="font-semibold">
                         {app.first_name} {app.last_name}
                       </div>
-                      <div className="text-sm text-gray-400">{app.email}</div>
+                      <div className="text-sm text-[#A0B4A5]">{app.email}</div>
                     </td>
-                    <td className="px-6 py-4 text-gray-300">{app.school}</td>
-                    <td className="px-6 py-4 text-gray-300">
+                    <td className="px-6 py-4 text-[#A0B4A5]">{app.school}</td>
+                    <td className="px-6 py-4 text-[#A0B4A5]">
                       {app.major || "-"}
                     </td>
                     <td className="px-6 py-4">
@@ -339,7 +339,7 @@ export default function AdminPage() {
                         {app.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-gray-300 text-sm">
+                    <td className="px-6 py-4 text-[#A0B4A5] text-sm">
                       {new Date(app.submitted_at).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4">
@@ -370,7 +370,7 @@ export default function AdminPage() {
           onClick={() => setSelectedApp(null)}
         >
           <div
-            className="bg-[#0a1628] border border-white/10 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-[#14271C] border border-[#294536] rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-8">
@@ -379,7 +379,7 @@ export default function AdminPage() {
                   <h2 className="text-3xl font-bold text-white">
                     {selectedApp.first_name} {selectedApp.last_name}
                   </h2>
-                  <p className="text-gray-400">{selectedApp.email}</p>
+                  <p className="text-[#A0B4A5]">{selectedApp.email}</p>
                 </div>
                 <button
                   onClick={() => setSelectedApp(null)}
@@ -392,10 +392,10 @@ export default function AdminPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-sm font-semibold text-gray-400 uppercase mb-2">
+                    <h3 className="text-sm font-semibold text-[#A0B4A5] uppercase mb-2">
                       Personal
                     </h3>
-                    <div className="space-y-1 text-white">
+                    <div className="space-y-1 text-[#E7EFE9]">
                       <p>Phone: {selectedApp.phone_number || "N/A"}</p>
                       <p>Age: {selectedApp.age || "N/A"}</p>
                       <p>
@@ -407,10 +407,10 @@ export default function AdminPage() {
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-semibold text-gray-400 uppercase mb-2">
+                    <h3 className="text-sm font-semibold text-[#A0B4A5] uppercase mb-2">
                       Education
                     </h3>
-                    <div className="space-y-1 text-white">
+                    <div className="space-y-1 text-[#E7EFE9]">
                       <p>School: {selectedApp.school}</p>
                       <p>Major: {selectedApp.major || "N/A"}</p>
                       <p>Level: {selectedApp.level_of_study || "N/A"}</p>
@@ -420,10 +420,10 @@ export default function AdminPage() {
 
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-sm font-semibold text-gray-400 uppercase mb-2">
+                    <h3 className="text-sm font-semibold text-[#A0B4A5] uppercase mb-2">
                       Links
                     </h3>
-                    <div className="space-y-1 text-white">
+                    <div className="space-y-1 text-[#E7EFE9]">
                       {selectedApp.github_url && (
                         <p>
                           <a
@@ -476,10 +476,10 @@ export default function AdminPage() {
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-semibold text-gray-400 uppercase mb-2">
+                    <h3 className="text-sm font-semibold text-[#A0B4A5] uppercase mb-2">
                       Event Details
                     </h3>
-                    <div className="space-y-1 text-white">
+                    <div className="space-y-1 text-[#E7EFE9]">
                       <p>
                         First Hackathon:{" "}
                         {selectedApp.first_hackathon ? "Yes" : "No"}
@@ -505,10 +505,10 @@ export default function AdminPage() {
 
               {selectedApp.special_accommodations && (
                 <div className="mb-8">
-                  <h3 className="text-sm font-semibold text-gray-400 uppercase mb-2">
+                  <h3 className="text-sm font-semibold text-[#A0B4A5] uppercase mb-2">
                     Special Accommodations
                   </h3>
-                  <p className="text-white bg-white/5 p-4 rounded-lg">
+                  <p className="text-[#E7EFE9] bg-[#0B1A12] p-4 rounded-lg border border-[#294536]">
                     {selectedApp.special_accommodations}
                   </p>
                 </div>
@@ -516,10 +516,10 @@ export default function AdminPage() {
 
               {selectedApp.resume_markdown && (
                 <div className="mb-8">
-                  <h3 className="text-sm font-semibold text-gray-400 uppercase mb-2">
+                  <h3 className="text-sm font-semibold text-[#A0B4A5] uppercase mb-2">
                     Resume (Parsed)
                   </h3>
-                  <div className="text-white bg-white/5 p-4 rounded-lg max-h-64 overflow-y-auto prose prose-invert prose-sm">
+                  <div className="text-[#E7EFE9] bg-[#0B1A12] border border-[#294536] p-4 rounded-lg max-h-64 overflow-y-auto prose prose-invert prose-sm">
                     <pre className="whitespace-pre-wrap text-sm">
                       {selectedApp.resume_markdown}
                     </pre>
@@ -555,7 +555,7 @@ export default function AdminPage() {
                 </button>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-white/10 space-y-3">
+              <div className="mt-6 pt-6 border-t border-[#294536] space-y-3">
                 {removeError && (
                   <p className="text-sm text-red-400">{removeError}</p>
                 )}
