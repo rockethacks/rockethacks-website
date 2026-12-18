@@ -9,7 +9,7 @@ const terminal = localFont({ src: "../../app/fonts/terminal-grotesque.ttf" });
 const scheduleData = [
   {
     day: "Saturday",
-    date: "February 27",
+    date: "March 20",
     events: [
       {
         name: "Hacker Check-In",
@@ -82,7 +82,7 @@ const scheduleData = [
   },
   {
     day: "Sunday",
-    date: "February 28",
+    date: "March 21",
     events: [
       {
         name: "Breakfast",
@@ -302,7 +302,7 @@ export default function Schedule() {
               The full RocketHacks 2027 schedule will be published closer to the event.
             </p>
             <p className="mt-3 text-rh-white/50 text-sm">
-              February 27–28, 2027 &middot; University of Toledo
+              March 20–21, 2027 &middot; University of Toledo
             </p>
           </motion.div>
         )}

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { terminal } from "../fonts/fonts";
 import {
+  FaArrowRight,
   FaCalendarAlt,
   FaCode,
   FaHandshake,
@@ -88,7 +89,7 @@ export default function CodeCreatePage() {
                   <div className="rounded-xl border border-white/10 bg-white/5 p-3">
                     <FaCalendarAlt className="mx-auto mb-2 text-rh-yellow" aria-hidden="true" />
                     <p className={`${terminal.className} text-xs uppercase tracking-wider text-rh-white/60`}>Date</p>
-                    <p className="mt-1 text-sm font-semibold text-rh-white">February 27, 2027</p>
+                    <p className="mt-1 text-sm font-semibold text-rh-white">March 20, 2027</p>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-white/5 p-3">
                     <FaClock className="mx-auto mb-2 text-rh-yellow" aria-hidden="true" />
@@ -101,6 +102,15 @@ export default function CodeCreatePage() {
                     <p className="mt-1 text-sm font-semibold text-rh-white">Nitschke Hall</p>
                   </div>
                 </div>
+                <a
+                  href="https://forms.gle/R1g7NgmBn1PQPPhz7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${terminal.className} mb-5 flex w-full items-center justify-center gap-2 rounded-xl bg-rh-yellow px-6 py-3.5 text-base font-bold uppercase tracking-wider text-rh-navy-dark transition-colors duration-200 hover:bg-rh-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-rh-white focus-visible:ring-offset-2 focus-visible:ring-offset-rh-navy-dark sm:text-lg`}
+                >
+                  Register Now
+                  <FaArrowRight aria-hidden="true" />
+                </a>
                 <p className="text-xs sm:text-sm text-rh-yellow/80">
                   High school students should bring their own laptop.
                 </p>
