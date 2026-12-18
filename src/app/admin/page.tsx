@@ -54,8 +54,7 @@ export default function AdminPage() {
 
   const loadStats = async () => {
     const { data, error } = await supabase
-      .from("application_stats")
-      .select("*");
+      .rpc("get_application_stats");
 
     if (error) {
       console.error("Error loading stats:", error);

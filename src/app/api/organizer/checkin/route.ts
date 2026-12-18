@@ -26,10 +26,9 @@ export async function GET() {
   const gate = await requireStaff(supabase)
   if (gate.error) return gate.error
 
-  const { data: stats, error: statsError } = await supabase
-    .from('checkin_stats')
-    .select('*')
-    .single()
+  const { data: statsRows, error: statsError } = await supabase
+    .rpc('get_checkin_stats')
+  const stats = statsRows?.[0] ?? null
 
   if (statsError) {
     return NextResponse.json({ error: statsError.message }, { status: 400 })
