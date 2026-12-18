@@ -32,7 +32,7 @@ function FAQ() {
     {
       question: "What is RocketHacks?",
       answer:
-        "RocketHacks is an event where individuals or teams collaborate intensively on software development or hardware projects, typically within 24 hours. The event will start on Saturday, February 27, 2027 and end on Sunday, February 28, 2027. However there is additional time before and after hacking for introductions and presentations. It's an opportunity to learn, create, and innovate while competing with other teams.",
+        "RocketHacks is an event where individuals or teams collaborate intensively on software development or hardware projects, typically within 24 hours. The event will start on Saturday, March 20, 2027 and end on Sunday, March 21, 2027. However there is additional time before and after hacking for introductions and presentations. It's an opportunity to learn, create, and innovate while competing with other teams.",
       icon: <FaQuestionCircle size={20} />,
     },
     {
@@ -62,7 +62,7 @@ function FAQ() {
     {
       question: "How long does RocketHacks last?",
       answer:
-        "RocketHacks will last for 24 hours. The event will start on Saturday, February 27, 2027 and end on Sunday, February 28, 2027. However, there is additional time before and after hacking for introductions and presentations.",
+        "RocketHacks will last for 24 hours. The event will start on Saturday, March 20, 2027 and end on Sunday, March 21, 2027. However, there is additional time before and after hacking for introductions and presentations.",
       icon: <FaClock size={20} />,
     },
     {
