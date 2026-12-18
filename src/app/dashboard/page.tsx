@@ -119,7 +119,7 @@ export default function DashboardPage() {
       <div className="min-h-screen relative flex items-center justify-center">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/assets/rh_26/rh_26_folder/rh_26_bg.png"
+            src="/assets/rh_27/rh_27_folder/rh_27_bg.png"
             alt="Background"
             fill
             className="object-cover"
@@ -137,7 +137,7 @@ export default function DashboardPage() {
       {/* Background */}
       <div className="fixed inset-0 z-0">
         <Image
-          src="/assets/rh_26/rh_26_folder/rh_26_bg.png"
+          src="/assets/rh_27/rh_27_folder/rh_27_bg.png"
           alt="RocketHacks Background"
           fill
           className="object-cover object-center"

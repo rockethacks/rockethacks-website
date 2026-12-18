@@ -94,8 +94,8 @@ function SignupForm() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/assets/rh_26/rh_26_folder/rh_26_bg.png"
-          alt="RocketHacks Background"
+          src="/assets/rh_27/rh_27_folder/rh_27_bg.png"
+          alt="RocketHacks 2027 Background"
           fill
           className="object-cover object-center"
           priority

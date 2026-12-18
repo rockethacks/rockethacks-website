@@ -53,7 +53,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }, [gate])
 
   if (!ready) {
-    return <StaffLoadingScreen />
+    return <StaffLoadingScreen isAdmin={isAdmin} />
   }
 
   if (!isAdmin && isHeadJudgeOnly && isJudgingPath) {

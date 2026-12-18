@@ -62,7 +62,7 @@ function isNavActive(pathname: string, item: StaffNavItem) {
 }
 
 /** Option 5 tabs: text labels + sliding underline pill under the active tab. */
-function StaffTabs({ items }: { items: StaffNavItem[] }) {
+function StaffTabs({ items, isAdmin = false }: { items: StaffNavItem[]; isAdmin?: boolean }) {
   const pathname = usePathname()
   const trackRef = useRef<HTMLDivElement>(null)
   const tabRefs = useRef<Map<string, HTMLAnchorElement>>(new Map())
@@ -110,7 +110,7 @@ function StaffTabs({ items }: { items: StaffNavItem[] }) {
 
   return (
     <nav
-      className="rounded-xl border border-white/10 bg-white/[0.04] px-2 sm:px-3"
+      className={`rounded-xl px-2 sm:px-3 ${isAdmin ? 'border border-[#294536] bg-[#101F17]' : 'border border-white/10 bg-white/[0.04]'}`}
       aria-label="Staff sections"
     >
       <div
@@ -130,7 +130,7 @@ function StaffTabs({ items }: { items: StaffNavItem[] }) {
               className={`relative z-10 shrink-0 px-4 sm:px-5 py-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
                 active
                   ? 'text-white'
-                  : 'text-gray-400 hover:text-gray-200'
+                  : isAdmin ? 'text-[#A0B4A5] hover:text-[#E7EFE9]' : 'text-gray-400 hover:text-gray-200'
               }`}
             >
               {item.label}
@@ -141,7 +141,7 @@ function StaffTabs({ items }: { items: StaffNavItem[] }) {
 
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-1.5 h-[3px] rounded-full bg-white"
+          className={`pointer-events-none absolute bottom-1.5 h-[3px] rounded-full ${isAdmin ? 'bg-[#A3D977]' : 'bg-white'}`}
           style={{
             left: indicator.left,
             width: indicator.width,
@@ -194,23 +194,30 @@ export function StaffShell({
     router.push('/')
   }
 
+  const adminBg = 'bg-[#0B1A12]'
+  const navyBg = 'bg-gradient-to-br from-[#030c1b] via-[#0a1628] to-[#030c1b]'
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#030c1b] via-[#0a1628] to-[#030c1b] py-6 px-4 sm:py-8 sm:px-6">
+    <div className={`min-h-screen ${isAdmin ? adminBg : navyBg} py-6 px-4 sm:py-8 sm:px-6`}>
       <div className="max-w-7xl mx-auto space-y-5 sm:space-y-6">
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white">{heading}</h1>
-            <p className="text-sm text-gray-400 mt-1">{subtitle}</p>
+            <p className={`text-sm mt-1 ${isAdmin ? 'text-[#A0B4A5]' : 'text-gray-400'}`}>{subtitle}</p>
           </div>
           <button
             onClick={handleLogout}
-            className="self-start px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-semibold rounded-lg transition"
+            className={`self-start px-5 py-2.5 text-sm font-semibold rounded-lg transition ${
+              isAdmin
+                ? 'bg-[#14271C] hover:bg-[#1D3528] border border-[#294536] text-[#E7EFE9]'
+                : 'bg-white/5 hover:bg-white/10 border border-white/10 text-white'
+            }`}
           >
             Logout
           </button>
         </header>
 
-        <StaffTabs items={nav} />
+        <StaffTabs items={nav} isAdmin={isAdmin} />
 
         <div>{children}</div>
       </div>
@@ -218,9 +225,9 @@ export function StaffShell({
   )
 }
 
-export function StaffLoadingScreen({ message = 'Loading...' }: { message?: string }) {
+export function StaffLoadingScreen({ message = 'Loading...', isAdmin = false }: { message?: string; isAdmin?: boolean }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#030c1b] via-[#0a1628] to-[#030c1b]">
+    <div className={`min-h-screen flex items-center justify-center ${isAdmin ? 'bg-[#0B1A12]' : 'bg-gradient-to-br from-[#030c1b] via-[#0a1628] to-[#030c1b]'}`}>
       <div className="text-white text-xl">{message}</div>
     </div>
   )
