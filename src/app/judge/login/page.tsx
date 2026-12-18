@@ -1,12 +1,13 @@
 'use client'
 
-import { useState, Suspense, useEffect, useCallback } from 'react'
+import { useState, useRef, Suspense, useEffect, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { getPasswordRequirementsText, passwordsMatch } from '@/lib/utils/passwordValidation'
 import { Banner, Field, InlineSpinner, LoadingScreen, inputClass } from '@/components/judging/ui'
 import { loadSession } from '@/lib/judging/session'
+import TurnstileWidget from '@/components/ui/TurnstileWidget'
 
 type Mode = 'activate' | 'signin'
 
@@ -30,8 +31,16 @@ function JudgeLoginForm() {
   const [redeeming, setRedeeming] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [captchaToken, setCaptchaToken] = useState('')
+  const resetTurnstile = useRef<(() => void) | null>(null)
 
   const destination = requestedRedirect.startsWith('/judge') ? requestedRedirect : '/judge'
+
+  // Clear CAPTCHA token whenever the form mode changes
+  useEffect(() => {
+    resetTurnstile.current?.()
+    setCaptchaToken('')
+  }, [mode])
 
   const redeem = useCallback(
     async (code: string) => {
@@ -100,12 +109,17 @@ function JudgeLoginForm() {
       return
     }
 
+    if (!captchaToken) {
+      setError('Please complete the CAPTCHA verification.')
+      return
+    }
+
     setBusy(true)
     try {
       const response = await fetch('/api/judge/activate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, inviteCode, password }),
+        body: JSON.stringify({ email, inviteCode, password, captchaToken }),
       })
       const data = await response.json()
 
@@ -116,6 +130,8 @@ function JudgeLoginForm() {
         }
         setMessage(data.message)
       } else {
+        resetTurnstile.current?.()
+        setCaptchaToken('')
         setError(data.error || 'Could not create your judge account.')
         if (data.accountExists) {
           setMode('signin')
@@ -124,6 +140,8 @@ function JudgeLoginForm() {
         }
       }
     } catch {
+      resetTurnstile.current?.()
+      setCaptchaToken('')
       setError('Network error. Check your connection and try again.')
     } finally {
       setBusy(false)
@@ -134,16 +152,24 @@ function JudgeLoginForm() {
     e.preventDefault()
     setError('')
     setMessage('')
+
+    if (!captchaToken) {
+      setError('Please complete the CAPTCHA verification.')
+      return
+    }
+
     setBusy(true)
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, authMode: 'password', redirect: destination }),
+        body: JSON.stringify({ email, password, authMode: 'password', captchaToken, redirect: destination }),
       })
       const data = await response.json()
 
       if (!response.ok) {
+        resetTurnstile.current?.()
+        setCaptchaToken('')
         setError(data.error || 'Invalid email or password.')
         return
       }
@@ -160,6 +186,8 @@ function JudgeLoginForm() {
       setSignedInEmail(auth.user?.email || email)
       setError('Signed in, but this account is not a judge yet. Enter your invite code to activate it.')
     } catch {
+      resetTurnstile.current?.()
+      setCaptchaToken('')
       setError('Network error. Check your connection and try again.')
     } finally {
       setBusy(false)
@@ -322,6 +350,14 @@ function JudgeLoginForm() {
                 ))}
               </ul>
 
+              <TurnstileWidget
+                onToken={setCaptchaToken}
+                onExpire={() => setCaptchaToken('')}
+                onError={() => setCaptchaToken('')}
+                resetRef={resetTurnstile}
+                className="flex justify-center"
+              />
+
               <button
                 type="submit"
                 disabled={busy || redeeming}
@@ -390,6 +426,14 @@ function JudgeLoginForm() {
                   maxLength={16}
                 />
               </Field>
+
+              <TurnstileWidget
+                onToken={setCaptchaToken}
+                onExpire={() => setCaptchaToken('')}
+                onError={() => setCaptchaToken('')}
+                resetRef={resetTurnstile}
+                className="flex justify-center"
+              />
 
               <button
                 type="submit"

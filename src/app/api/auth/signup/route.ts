@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 
 export async function POST(request: Request) {
-  const { email, password, redirect } = await request.json()
+  const { email, password, redirect, captchaToken } = await request.json()
   const supabase = await createClient()
 
   // Validate email and password
@@ -12,6 +12,10 @@ export async function POST(request: Request) {
       { error: 'Email and password are required' },
       { status: 400 }
     )
+  }
+
+  if (!captchaToken) {
+    return NextResponse.json({ error: 'CAPTCHA verification required.' }, { status: 400 })
   }
 
   // Check password strength (basic check)
@@ -27,6 +31,7 @@ export async function POST(request: Request) {
     email,
     password,
     options: {
+      captchaToken,
       emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/api/auth/callback${redirect ? `?redirect=${encodeURIComponent(redirect)}` : ''}`,
       data: {
         password_setup_completed: true, // New users have passwords by default

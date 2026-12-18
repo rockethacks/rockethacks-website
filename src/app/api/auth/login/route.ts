@@ -4,7 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 
 export async function POST(request: Request) {
-  const { email, password, authMode, provider, redirect } = await request.json()
+  const { email, password, authMode, provider, redirect, captchaToken } = await request.json()
   const supabase = await createClient()
 
   const redirectUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/api/auth/callback${redirect ? `?redirect=${encodeURIComponent(redirect)}` : ''}`
@@ -27,9 +27,14 @@ export async function POST(request: Request) {
 
   // Password-based login
   if (authMode === 'password' && password) {
+    if (!captchaToken) {
+      return NextResponse.json({ error: 'CAPTCHA verification required.' }, { status: 400 })
+    }
+
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
+      options: { captchaToken },
     })
 
     if (error) {
@@ -129,11 +134,16 @@ export async function POST(request: Request) {
 
   // Magic Link login (email OTP)
   if (authMode === 'magic-link' || (!password && !authMode)) {
+    if (!captchaToken) {
+      return NextResponse.json({ error: 'CAPTCHA verification required.' }, { status: 400 })
+    }
+
     // Send magic link with shouldCreateUser: false to prevent new account creation
     // Supabase will handle checking if the user exists in auth.users
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: {
+        captchaToken,
         emailRedirectTo: redirectUrl,
         shouldCreateUser: false, // Prevent creating new users via magic link
       },

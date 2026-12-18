@@ -1,11 +1,12 @@
 'use client'
 
-import { useState, Suspense } from 'react'
+import { useState, useRef, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { terminal } from '../fonts/fonts'
 import { validatePassword, passwordsMatch, getPasswordStrength, getPasswordRequirementsText } from '@/lib/utils/passwordValidation'
+import TurnstileWidget from '@/components/ui/TurnstileWidget'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,6 +23,8 @@ function SignupForm() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState('')
+  const resetTurnstile = useRef<(() => void) | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -45,6 +48,12 @@ function SignupForm() {
         return
       }
 
+      if (!captchaToken) {
+        setError('Please complete the CAPTCHA verification.')
+        setLoading(false)
+        return
+      }
+
       // Call signup API
       const response = await fetch('/api/auth/signup', {
         method: 'POST',
@@ -53,6 +62,7 @@ function SignupForm() {
           email,
           password,
           redirect: redirectPath,
+          captchaToken,
         }),
       })
 
@@ -62,12 +72,15 @@ function SignupForm() {
         // Success - show verification message
         setSuccess(true)
         setLoading(false)
-        // Note: User will be redirected after clicking the verification link in their email
       } else {
+        resetTurnstile.current?.()
+        setCaptchaToken('')
         setError(data.error || 'Failed to create account')
         setLoading(false)
       }
     } catch (err) {
+      resetTurnstile.current?.()
+      setCaptchaToken('')
       setError('An unexpected error occurred. Please try again.')
       setLoading(false)
     }
@@ -293,6 +306,15 @@ function SignupForm() {
                 ))}
               </ul>
             </div>
+
+            {/* CAPTCHA */}
+            <TurnstileWidget
+              onToken={setCaptchaToken}
+              onExpire={() => setCaptchaToken('')}
+              onError={() => setCaptchaToken('')}
+              resetRef={resetTurnstile}
+              className="flex justify-center"
+            />
 
             {/* Submit Button */}
             <button

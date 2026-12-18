@@ -1,12 +1,13 @@
 'use client'
 
-import { useState, Suspense, useEffect, useCallback } from 'react'
+import { useState, useRef, Suspense, useEffect, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/client'
 import { getPasswordRequirementsText, passwordsMatch } from '@/lib/utils/passwordValidation'
 import { terminal } from '../fonts/fonts'
+import TurnstileWidget from '@/components/ui/TurnstileWidget'
 
 type AuthMode = 'password' | 'magic-link'
 type StaffMode = 'signin' | 'activate'
@@ -24,6 +25,8 @@ function LoginForm() {
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [captchaToken, setCaptchaToken] = useState('')
+  const resetTurnstile = useRef<(() => void) | null>(null)
   const router = useRouter()
   const searchParams = useSearchParams()
   const redirectPath = searchParams.get('redirect') || '/dashboard'
@@ -120,15 +123,23 @@ function LoginForm() {
       return
     }
 
+    if (!captchaToken) {
+      setError('Please complete the CAPTCHA verification.')
+      setLoading(false)
+      return
+    }
+
     try {
       const response = await fetch('/api/organizer/activate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, inviteCode, password }),
+        body: JSON.stringify({ email, inviteCode, password, captchaToken }),
       })
       const data = await response.json()
 
       if (!response.ok) {
+        resetTurnstile.current?.()
+        setCaptchaToken('')
         setError(data.error || 'Could not create your staff account.')
         if (data.accountExists) setStaffMode('signin')
         return
@@ -142,6 +153,8 @@ function LoginForm() {
       setMessage(data.message || 'Check your email to confirm, then sign in.')
       setStaffMode('signin')
     } catch {
+      resetTurnstile.current?.()
+      setCaptchaToken('')
       setError('An error occurred. Please try again.')
     } finally {
       setLoading(false)
@@ -154,6 +167,12 @@ function LoginForm() {
     setError('')
     setMessage('')
 
+    if (!captchaToken) {
+      setError('Please complete the CAPTCHA verification.')
+      setLoading(false)
+      return
+    }
+
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
@@ -162,6 +181,7 @@ function LoginForm() {
           email,
           password,
           authMode: 'password',
+          captchaToken,
           redirect: inviteCode ? `/login?org_code=${encodeURIComponent(inviteCode)}` : redirectPath,
         }),
       })
@@ -169,6 +189,8 @@ function LoginForm() {
       const data = await response.json()
 
       if (!response.ok) {
+        resetTurnstile.current?.()
+        setCaptchaToken('')
         setError(data.error || 'Invalid email or password')
         return
       }
@@ -184,6 +206,9 @@ function LoginForm() {
             router.push(auth.isAdmin ? '/admin' : '/organizer')
             return
           }
+          // signInWithPassword consumed the token; reset so the user can retry
+          resetTurnstile.current?.()
+          setCaptchaToken('')
           setError(e instanceof Error ? e.message : 'Could not redeem invite')
           return
         }
@@ -191,6 +216,8 @@ function LoginForm() {
 
       router.push(data.redirect || redirectPath)
     } catch {
+      resetTurnstile.current?.()
+      setCaptchaToken('')
       setError('An error occurred. Please try again.')
     } finally {
       setLoading(false)
@@ -203,6 +230,12 @@ function LoginForm() {
     setError('')
     setMessage('')
 
+    if (!captchaToken) {
+      setError('Please complete the CAPTCHA verification.')
+      setLoading(false)
+      return
+    }
+
     try {
       const response = await fetch('/api/auth/login', {
         method: 'POST',
@@ -210,6 +243,7 @@ function LoginForm() {
         body: JSON.stringify({
           email,
           authMode: 'magic-link',
+          captchaToken,
           redirect: inviteCode
             ? `/login?org_code=${encodeURIComponent(inviteCode)}`
             : redirectPath,
@@ -221,9 +255,13 @@ function LoginForm() {
       if (response.ok) {
         setMessage(data.message || 'Check your email for the authentication link!')
       } else {
+        resetTurnstile.current?.()
+        setCaptchaToken('')
         setError(data.error || 'Failed to send authentication email')
       }
     } catch {
+      resetTurnstile.current?.()
+      setCaptchaToken('')
       setError('An error occurred. Please try again.')
     } finally {
       setLoading(false)
@@ -383,6 +421,14 @@ function LoginForm() {
                 />
               </div>
             )}
+
+            <TurnstileWidget
+              onToken={setCaptchaToken}
+              onExpire={() => setCaptchaToken('')}
+              onError={() => setCaptchaToken('')}
+              resetRef={resetTurnstile}
+              className="flex justify-center"
+            />
 
             <button
               type="submit"
