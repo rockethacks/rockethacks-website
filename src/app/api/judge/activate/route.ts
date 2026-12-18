@@ -13,7 +13,7 @@ import { NextResponse, type NextRequest } from 'next/server'
  * regular /login, forgot-password, and reset-password flows like everyone else.
  */
 export async function POST(request: NextRequest) {
-  const { email, inviteCode, password } = await request.json()
+  const { email, inviteCode, password, captchaToken } = await request.json()
 
   const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : ''
   const cleanCode = typeof inviteCode === 'string' ? inviteCode.trim().toUpperCase() : ''
@@ -23,6 +23,10 @@ export async function POST(request: NextRequest) {
       { error: 'Enter the email on your invite, your invite code, and a password.' },
       { status: 400 }
     )
+  }
+
+  if (!captchaToken) {
+    return NextResponse.json({ error: 'CAPTCHA verification required.' }, { status: 400 })
   }
 
   const passwordCheck = validatePassword(password)
@@ -58,6 +62,7 @@ export async function POST(request: NextRequest) {
     email: cleanEmail,
     password,
     options: {
+      captchaToken,
       emailRedirectTo: `${origin}/api/auth/callback?redirect=${encodeURIComponent(judgeRedirect)}`,
       data: {
         password_setup_completed: true,

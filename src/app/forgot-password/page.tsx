@@ -1,15 +1,18 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { terminal } from '../fonts/fonts'
+import TurnstileWidget from '@/components/ui/TurnstileWidget'
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [captchaToken, setCaptchaToken] = useState('')
+  const resetTurnstile = useRef<(() => void) | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -17,11 +20,17 @@ export default function ForgotPasswordPage() {
     setError('')
     setMessage('')
 
+    if (!captchaToken) {
+      setError('Please complete the CAPTCHA verification.')
+      setLoading(false)
+      return
+    }
+
     try {
       const response = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, captchaToken }),
       })
 
       const data = await response.json()
@@ -34,6 +43,9 @@ export default function ForgotPasswordPage() {
     } catch (err) {
       setError('An error occurred. Please try again.')
     } finally {
+      // Always reset after any attempt so the user gets a fresh token for retries
+      resetTurnstile.current?.()
+      setCaptchaToken('')
       setLoading(false)
     }
   }
@@ -109,6 +121,14 @@ export default function ForgotPasswordPage() {
                 disabled={loading}
               />
             </div>
+
+            <TurnstileWidget
+              onToken={setCaptchaToken}
+              onExpire={() => setCaptchaToken('')}
+              onError={() => setCaptchaToken('')}
+              resetRef={resetTurnstile}
+              className="flex justify-center"
+            />
 
             <button
               type="submit"

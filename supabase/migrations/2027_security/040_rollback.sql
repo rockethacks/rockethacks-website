@@ -1,0 +1,7 @@
+-- ROLLBACK FILE MOVED
+-- The rollback for migration 040 has been moved OUTSIDE the migrations directory
+-- to prevent accidental execution by automated migration tools.
+--
+-- Location: supabase/rollbacks/040_rollback.sql
+--
+-- DO NOT add rollback SQL here. This file is intentionally empty of executable SQL.

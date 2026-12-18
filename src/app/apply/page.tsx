@@ -28,6 +28,8 @@ export default function ApplyPage() {
   const [error, setError] = useState('')
   const [user, setUser] = useState<any>(null)
   const [schools, setSchools] = useState<string[]>([])
+  const [applicationsOpen, setApplicationsOpen] = useState<boolean | null>(null)
+  const [hasExistingApp, setHasExistingApp] = useState(false)
 
   const [formData, setFormData] = useState({
     first_name: '',
@@ -66,7 +68,13 @@ export default function ApplyPage() {
 
   useEffect(() => {
     loadUserData()
+    loadConfig()
   }, [])
+
+  async function loadConfig() {
+    const { data } = await supabase.rpc('is_applications_open')
+    setApplicationsOpen(data === true)
+  }
 
   async function loadUserData() {
     // Ensure we have a valid session
@@ -105,13 +113,14 @@ export default function ApplyPage() {
     }
 
     if (existingApp) {
+      setHasExistingApp(true)
       // Check if school value is corrupted (contains unusual characters)
       let schoolValue = existingApp.school || ''
       if (schoolValue && !/^[\w\s\-\(\),'\.&]+$/.test(schoolValue)) {
         console.warn('Corrupted school value detected, clearing')
         schoolValue = '' // Clear corrupted value
       }
-      
+
       setFormData({
         ...existingApp,
         school: schoolValue,
@@ -300,10 +309,31 @@ export default function ApplyPage() {
     }
   }
 
-  if (!user) {
+  if (!user || applicationsOpen === null) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#030c1b] via-[#0a1628] to-[#030c1b]">
         <div className="text-white">Loading...</div>
+      </div>
+    )
+  }
+
+  // Applications are closed and this user has no existing application to edit.
+  if (!applicationsOpen && !hasExistingApp) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#030c1b] via-[#0a1628] to-[#030c1b] px-4">
+        <div className="max-w-lg w-full bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-10 text-center">
+          <div className="text-5xl mb-4">🚀</div>
+          <h1 className="text-3xl font-bold text-white mb-3">Applications Are Closed</h1>
+          <p className="text-gray-400 mb-6">
+            RocketHacks 2027 applications are not currently open. Check back soon or follow us on social media for updates.
+          </p>
+          <button
+            onClick={() => router.push('/')}
+            className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
+          >
+            Back to Home
+          </button>
+        </div>
       </div>
     )
   }
@@ -314,6 +344,12 @@ export default function ApplyPage() {
         <div className="bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10 p-8">
           <h1 className="text-4xl font-bold text-white mb-2">Apply to RocketHacks 2027</h1>
           <p className="text-gray-400 mb-8">Complete your MLH-compliant application</p>
+
+          {!applicationsOpen && hasExistingApp && (
+            <div className="bg-yellow-500/10 border border-yellow-500/50 text-yellow-300 px-4 py-3 rounded-lg mb-6">
+              Applications are currently closed. You can view but not update your existing application.
+            </div>
+          )}
 
           {error && (
             <div className="bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg mb-6">
@@ -554,7 +590,7 @@ export default function ApplyPage() {
 
             {/* Submit Button */}
             <div className="flex gap-4">
-              <button type="submit" disabled={loading || uploading} className="flex-1 py-3 px-6 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              <button type="submit" disabled={loading || uploading || !applicationsOpen} className="flex-1 py-3 px-6 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                 {loading ? 'Submitting...' : 'Submit Application'}
               </button>
               <button type="button" onClick={() => router.push('/dashboard')} className="px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold rounded-lg">

@@ -172,7 +172,7 @@ export function StaffShell({
   portalKeys = [],
   canAccessJudging = false,
   title,
-  subtitle = 'RocketHacks 2026 staff',
+  subtitle = 'RocketHacks 2027 staff',
 }: StaffShellProps) {
   const router = useRouter()
 

@@ -65,7 +65,7 @@ export default function Hero() {
                   marginBottom: "clamp(0.75rem, 1.5vh, 1.25rem)",
                 }}
               >
-                March 20-21, 2027
+                February 27-28, 2027
               </h3>
               <div
                 className={`${alegreyaSansSC.className} text-rh-white/90 leading-relaxed space-y-2`}

@@ -192,7 +192,7 @@ export default function AdminTeamPage() {
     const workbook = XLSX.utils.book_new()
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Staff Roster')
     const date = new Date().toISOString().split('T')[0]
-    XLSX.writeFile(workbook, `RocketHacks_2026_Staff_Roster_${date}.xlsx`)
+    XLSX.writeFile(workbook, `RocketHacks_2027_Staff_Roster_${date}.xlsx`)
     setMessage(`Exported ${rows.length} staff member${rows.length === 1 ? '' : 's'}.`)
   }
 

@@ -38,7 +38,7 @@ function emailShell(headerContent: string, bodyContent: string): string {
 
       <!-- Header -->
       <tr><td style="background:${DARK};border-radius:12px 12px 0 0;padding:32px 36px 28px;">
-        <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:${YELLOW};text-transform:uppercase;letter-spacing:0.1em;">RocketHacks 2026</p>
+        <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:${YELLOW};text-transform:uppercase;letter-spacing:0.1em;">RocketHacks 2027</p>
         ${headerContent}
       </td></tr>
 
@@ -50,7 +50,7 @@ function emailShell(headerContent: string, bodyContent: string): string {
       <!-- Footer -->
       <tr><td style="background:${DARK};border-radius:0 0 12px 12px;padding:20px 36px;">
         <p style="margin:0;font-size:12px;color:#64748b;line-height:1.6;">
-          RocketHacks 2026 &mdash; <a href="https://rockethacks.org" style="color:#60a5fa;text-decoration:none;">rockethacks.org</a>
+          RocketHacks 2027 &mdash; <a href="https://rockethacks.org" style="color:#60a5fa;text-decoration:none;">rockethacks.org</a>
         </p>
         <p style="margin:6px 0 0;font-size:11px;color:#475569;">
           You received this because you were invited to join RocketHacks. If this was a mistake, you can ignore this email.
@@ -121,12 +121,12 @@ function buildOrganizerEmail(
     : ''
 
   const header = `<h1 style="margin:0;font-size:26px;font-weight:800;color:#ffffff;line-height:1.2;">You&rsquo;re on the team.</h1>
-<p style="margin:10px 0 0;font-size:15px;color:#94a3b8;">Welcome to RocketHacks 2026 Staff.</p>`
+<p style="margin:10px 0 0;font-size:15px;color:#94a3b8;">Welcome to RocketHacks 2027 Staff.</p>`
 
   const body = `
 <p style="margin:0 0 4px;font-size:16px;color:#0f172a;font-weight:600;">${greeting}</p>
 <p style="margin:12px 0 0;font-size:15px;color:#374151;line-height:1.65;">
-  You&rsquo;ve been invited to join the <strong>RocketHacks 2026</strong> organizing team as <strong>${esc(roleLabel)}</strong>.
+  You&rsquo;ve been invited to join the <strong>RocketHacks 2027</strong> organizing team as <strong>${esc(roleLabel)}</strong>.
   We&rsquo;re building something great this year, and we&rsquo;re glad you&rsquo;re part of it.
 </p>
 ${teamLine}
@@ -175,12 +175,12 @@ function buildJudgeEmail(
     : ''
 
   const header = `<h1 style="margin:0;font-size:26px;font-weight:800;color:#ffffff;line-height:1.2;">You&rsquo;re invited to judge.</h1>
-<p style="margin:10px 0 0;font-size:15px;color:#94a3b8;">RocketHacks 2026 &mdash; ${isHeadJudge ? 'Head Judge' : 'Judge'}</p>`
+<p style="margin:10px 0 0;font-size:15px;color:#94a3b8;">RocketHacks 2027 &mdash; ${isHeadJudge ? 'Head Judge' : 'Judge'}</p>`
 
   const body = `
 <p style="margin:0 0 4px;font-size:16px;color:#0f172a;font-weight:600;">${greeting}</p>
 <p style="margin:12px 0 0;font-size:15px;color:#374151;line-height:1.65;">
-  We&rsquo;d love to have you as a <strong>${isHeadJudge ? 'Head Judge' : 'judge'}</strong> at <strong>RocketHacks 2026</strong>.
+  We&rsquo;d love to have you as a <strong>${isHeadJudge ? 'Head Judge' : 'judge'}</strong> at <strong>RocketHacks 2027</strong>.
   You&rsquo;ll be evaluating student-built projects and helping us find the ones that deserve to win.
 </p>
 ${proLine}
@@ -260,7 +260,7 @@ export async function POST(request: Request) {
     }
 
     const activationUrl = `${siteUrl}/login?org_code=${invite_code}`
-    subject = `You're invited to the RocketHacks 2026 staff team`
+    subject = `You're invited to the RocketHacks 2027 staff team`
     html = buildOrganizerEmail(invite, teamNames, activationUrl)
     toEmail = invite.email
   } else if (type === 'judge') {
@@ -273,7 +273,7 @@ export async function POST(request: Request) {
     if (error || !invite) return NextResponse.json({ error: 'Invite not found' }, { status: 404 })
 
     const activationUrl = `${siteUrl}/judge/login?code=${invite_code}`
-    subject = `You're invited to judge at RocketHacks 2026`
+    subject = `You're invited to judge at RocketHacks 2027`
     html = buildJudgeEmail(invite, activationUrl)
     toEmail = invite.email
   } else {
