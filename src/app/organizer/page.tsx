@@ -104,7 +104,7 @@ export default function OrganizerPortal() {
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Check-Ins");
 
-    const fileName = `RocketHacks_2026_CheckIns_${new Date().toISOString().split("T")[0]}.xlsx`;
+    const fileName = `RocketHacks_2027_CheckIns_${new Date().toISOString().split("T")[0]}.xlsx`;
     XLSX.writeFile(workbook, fileName);
   };
 
@@ -135,7 +135,7 @@ export default function OrganizerPortal() {
       <div>
         <h2 className="text-xl font-bold text-white">Check-In</h2>
         <p className="text-sm text-gray-400 mt-1">
-          RocketHacks 2026 participant check-in
+          RocketHacks 2027 participant check-in
         </p>
       </div>
 

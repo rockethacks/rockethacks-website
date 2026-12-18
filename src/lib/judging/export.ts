@@ -47,7 +47,7 @@ export function exportWorkbook(name: string, sheets: SheetSpec[]) {
   })
 
   const date = new Date().toISOString().split('T')[0]
-  XLSX.writeFile(workbook, `RocketHacks_2026_Judging_${name}_${date}.xlsx`)
+  XLSX.writeFile(workbook, `RocketHacks_2027_Judging_${name}_${date}.xlsx`)
   return true
 }
 

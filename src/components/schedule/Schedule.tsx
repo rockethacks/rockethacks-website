@@ -9,7 +9,7 @@ const terminal = localFont({ src: "../../app/fonts/terminal-grotesque.ttf" });
 const scheduleData = [
   {
     day: "Saturday",
-    date: "March 20",
+    date: "February 27",
     events: [
       {
         name: "Hacker Check-In",
@@ -82,7 +82,7 @@ const scheduleData = [
   },
   {
     day: "Sunday",
-    date: "March 21",
+    date: "February 28",
     events: [
       {
         name: "Breakfast",
@@ -117,6 +117,8 @@ const scheduleData = [
     ],
   },
 ];
+
+const SCHEDULE_PUBLISHED = false;
 
 export default function Schedule() {
   const [selectedDay, setSelectedDay] = useState("Saturday");
@@ -280,8 +282,33 @@ export default function Schedule() {
           <div className="w-12 h-1 bg-gradient-to-r from-rh-yellow to-rh-pink mx-auto rounded-full" />
         </motion.div>
 
-        {/* Day Selector */}
-        <div className="flex justify-center gap-4 mb-12">
+        {!SCHEDULE_PUBLISHED && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            viewport={{ once: true }}
+            className="rounded-2xl border border-rh-yellow/25 bg-rh-navy-dark/50 backdrop-blur-md shadow-2xl px-8 py-16 text-center"
+          >
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-rh-yellow/10 border-2 border-rh-yellow/30 mb-6">
+              <svg className="w-10 h-10 text-rh-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 className={`${terminal.className} text-2xl md:text-3xl font-bold text-rh-yellow uppercase tracking-wide mb-3`}>
+              Schedule Coming Soon
+            </h3>
+            <p className="text-rh-white/70 text-base md:text-lg max-w-md mx-auto leading-relaxed">
+              The full RocketHacks 2027 schedule will be published closer to the event.
+            </p>
+            <p className="mt-3 text-rh-white/50 text-sm">
+              February 27–28, 2027 &middot; University of Toledo
+            </p>
+          </motion.div>
+        )}
+
+        {/* Day Selector — shown only when schedule is published */}
+        {SCHEDULE_PUBLISHED && <div className="flex justify-center gap-4 mb-12">
           {scheduleData.map((day) => (
             <motion.button
               key={day.day}
@@ -298,10 +325,10 @@ export default function Schedule() {
               <span className="text-sm ml-2 opacity-75">{day.date}</span>
             </motion.button>
           ))}
-        </div>
+        </div>}
 
-        {/* Events Container */}
-        <AnimatePresence mode="wait">
+        {/* Events Container — shown only when schedule is published */}
+        {SCHEDULE_PUBLISHED && <AnimatePresence mode="wait">
           {currentDaySchedule && (
             <motion.div
               key={selectedDay}
@@ -393,7 +420,7 @@ export default function Schedule() {
               </div>
             </motion.div>
           )}
-        </AnimatePresence>
+        </AnimatePresence>}
       </div>
     </section>
   );

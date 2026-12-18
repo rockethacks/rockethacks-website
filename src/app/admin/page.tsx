@@ -204,7 +204,7 @@ export default function AdminPage() {
     XLSX.utils.book_append_sheet(workbook, worksheet, "Applications");
 
     // Generate Excel file and trigger download
-    const fileName = `RocketHacks_2026_Applications_${new Date().toISOString().split("T")[0]}.xlsx`;
+    const fileName = `RocketHacks_2027_Applications_${new Date().toISOString().split("T")[0]}.xlsx`;
     XLSX.writeFile(workbook, fileName);
   };
 
@@ -219,7 +219,7 @@ export default function AdminPage() {
       <div>
         <h2 className="text-xl font-bold text-white">Applicants</h2>
         <p className="text-sm text-gray-400 mt-1">
-          Manage RocketHacks 2026 applications
+          Manage RocketHacks 2027 applications
         </p>
       </div>
 
