@@ -12,19 +12,8 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative text-white py-20 px-5 md:px-10 xl:py-28 overflow-hidden"
+      className="relative text-white py-8 md:py-10 px-5 md:px-10 overflow-hidden"
     >
-      {/* Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-rh-background/85 via-rh-navy-dark/75 to-rh-navy-light/85"></div>
-      
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 25px 25px, rgba(255, 196, 90, 0.3) 2px, transparent 0)`,
-          backgroundSize: '50px 50px'
-        }}></div>
-      </div>
-
       <div className="relative max-w-4xl mx-auto text-center">
         {/* Section Header */}
         <div className="mb-12 animate-slide-up">

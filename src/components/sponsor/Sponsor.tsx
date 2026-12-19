@@ -47,10 +47,9 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
 
   // Duplicate sponsors for seamless infinite scroll - more duplicates for smaller arrays
   const duplicateArray = (arr: SponsorType[]) => {
-    let minDuplicates = 3;
+    let minDuplicates = 4;
     // For arrays with fewer items, duplicate more to fill the space
     if (arr.length <= 3) minDuplicates = 6;
-    else if (arr.length <= 5) minDuplicates = 4;
 
     return Array.from({ length: minDuplicates }, () => arr).flat();
   };
@@ -59,33 +58,8 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
     <div>
       <section
         id="sponsor"
-        className="relative text-white pt-4 sm:pt-6 md:pt-8 pb-16 sm:pb-20 md:pb-24 px-4 sm:px-5 md:px-10 overflow-hidden"
+        className="relative text-white py-8 md:py-10 px-4 sm:px-5 md:px-10 overflow-hidden"
       >
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/assets/rh_27/rh_27_folder/rh_27_bg.png"
-            alt="Sponsor Background"
-            fill
-            className="object-cover object-center"
-            quality={85}
-            sizes="100vw"
-          />
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-rh-navy-light/85 via-rh-navy-dark/75 to-rh-background/85"></div>
-        </div>
-
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `radial-gradient(circle at 25px 25px, rgba(255, 196, 90, 0.3) 2px, transparent 0)`,
-              backgroundSize: "50px 50px",
-            }}
-          ></div>
-        </div>
-
         <div className="relative foreground-safe-content mx-auto">
           {/* Sponsors Carousel Section */}
           <div id="sponsors" className="animate-fade-scale">
@@ -121,10 +95,10 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
               </div>
             </div>
 
-            <div className="space-y-8 overflow-hidden">
+            <div className="space-y-3 sm:space-y-8 overflow-hidden">
               {/* Row 1: Main Sponsors - Left to Right */}
               <div className="group relative">
-                <div className="flex gap-8 animate-scroll-left group-hover:pause-animation px-4">
+                <div className="flex w-max gap-3 pr-3 sm:gap-8 sm:pr-8 animate-scroll-left group-hover:pause-animation" style={{ animationDuration: "96s" }}>
                   {duplicateArray(mainSponsors).map((sponsor, index) => (
                     <Link
                       key={`main-${index}`}
@@ -133,7 +107,7 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
                       rel="noopener noreferrer"
                       className="flex-shrink-0"
                     >
-                      <div className="glass-card p-8 h-40 w-64 flex items-center justify-center hover:border-rh-yellow/50 transition-all duration-300 hover:scale-105 rounded-xl bg-rh-navy-light/30">
+                      <div className="glass-card p-4 h-24 w-40 sm:p-8 sm:h-40 sm:w-64 flex items-center justify-center hover:border-rh-yellow/50 transition-all duration-300 hover:scale-105 rounded-xl bg-rh-navy-light/30">
                         {sponsor.type === "image" && sponsor.src ? (
                           <Image
                             src={sponsor.src}
@@ -144,7 +118,7 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
                           />
                         ) : sponsor.type === "icon" &&
                           sponsor.icon === "github" ? (
-                          <DiGithubFull className="h-20 w-20 text-rh-white transition-all duration-300 hover:scale-110" />
+                          <DiGithubFull className="h-12 w-12 sm:h-20 sm:w-20 text-rh-white transition-all duration-300 hover:scale-110" />
                         ) : null}
                       </div>
                     </Link>
@@ -154,7 +128,7 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
 
               {/* Row 2: Intermediate Sponsors - Right to Left */}
               <div className="group relative">
-                <div className="flex gap-6 animate-scroll-right group-hover:pause-animation px-4">
+                <div className="flex w-max gap-3 pr-3 sm:gap-6 sm:pr-6 animate-scroll-right group-hover:pause-animation" style={{ animationDuration: "66s" }}>
                   {duplicateArray(intermediateSponsors).map(
                     (sponsor, index) => (
                       <Link
@@ -164,7 +138,7 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
                         rel="noopener noreferrer"
                         className="flex-shrink-0"
                       >
-                        <div className="glass-card p-6 h-32 w-56 flex items-center justify-center hover:border-rh-yellow/50 transition-all duration-300 hover:scale-105 rounded-xl bg-rh-navy-light/30">
+                        <div className="glass-card p-4 h-20 w-36 sm:p-6 sm:h-32 sm:w-56 flex items-center justify-center hover:border-rh-yellow/50 transition-all duration-300 hover:scale-105 rounded-xl bg-rh-navy-light/30">
                           {sponsor.type === "image" && sponsor.src ? (
                             <Image
                               src={sponsor.src}
@@ -175,7 +149,7 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
                             />
                           ) : sponsor.type === "icon" &&
                             sponsor.icon === "aws" ? (
-                            <FaAws className="h-16 w-16 text-rh-white transition-all duration-300 hover:scale-110" />
+                            <FaAws className="h-10 w-10 sm:h-16 sm:w-16 text-rh-white transition-all duration-300 hover:scale-110" />
                           ) : null}
                         </div>
                       </Link>
@@ -186,7 +160,7 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
 
               {/* Row 3: Main In-Kind Sponsors - Left to Right */}
               <div className="group relative">
-                <div className="flex gap-6 animate-scroll-left group-hover:pause-animation px-4">
+                <div className="flex w-max gap-3 pr-3 sm:gap-6 sm:pr-6 animate-scroll-left group-hover:pause-animation" style={{ animationDuration: "65s" }}>
                   {duplicateArray(mainInKindSponsors).map((sponsor, index) => (
                     <Link
                       key={`inkind-${index}`}
@@ -195,7 +169,7 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
                       rel="noopener noreferrer"
                       className="flex-shrink-0"
                     >
-                      <div className="glass-card p-4 h-28 w-48 flex items-center justify-center hover:border-rh-yellow/50 transition-all duration-300 hover:scale-105 rounded-xl bg-rh-navy-light/30">
+                      <div className="glass-card p-3 h-20 w-32 sm:p-4 sm:h-28 sm:w-48 flex items-center justify-center hover:border-rh-yellow/50 transition-all duration-300 hover:scale-105 rounded-xl bg-rh-navy-light/30">
                         <Image
                           src={sponsor.src!}
                           alt={sponsor.alt}
@@ -211,7 +185,7 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
 
               {/* Row 4: Less Important Sponsors - Right to Left */}
               <div className="group relative">
-                <div className="flex gap-5 animate-scroll-right group-hover:pause-animation px-4">
+                <div className="flex w-max gap-3 pr-3 sm:gap-5 sm:pr-5 animate-scroll-right group-hover:pause-animation" style={{ animationDuration: "54s" }}>
                   {duplicateArray(lessImportantSponsors).map(
                     (sponsor, index) => (
                       <Link
@@ -221,7 +195,7 @@ const Sponsor: React.FC<SponsorProps> = ({ sponsors }) => {
                         rel="noopener noreferrer"
                         className="flex-shrink-0"
                       >
-                        <div className="glass-card p-3 h-24 w-40 flex items-center justify-center hover:border-rh-yellow/50 transition-all duration-300 hover:scale-105 rounded-xl bg-rh-navy-light/30">
+                        <div className="glass-card p-3 h-16 w-28 sm:h-24 sm:w-40 flex items-center justify-center hover:border-rh-yellow/50 transition-all duration-300 hover:scale-105 rounded-xl bg-rh-navy-light/30">
                           <Image
                             src={sponsor.src!}
                             alt={sponsor.alt}

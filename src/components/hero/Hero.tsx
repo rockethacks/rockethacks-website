@@ -34,31 +34,12 @@ export default function Hero() {
       {/* Spacer for fixed navbar - increased for smaller screens */}
       <section
         id="home"
-        className="home text-white relative text-center overflow-hidden flex items-center justify-center"
+        className="text-white relative text-center overflow-hidden flex items-center justify-center"
         style={{
-          minHeight: "calc(100dvh - 80px)", // Dynamic viewport minus navbar
-          paddingTop: "max(3rem, 8vh)", // Increased from 2rem/5vh to 3rem/8vh
-          paddingBottom: "max(2rem, 5vh)",
+                    paddingTop: "max(3rem, 8vh)", // Increased from 2rem/5vh to 3rem/8vh
+          paddingBottom: "clamp(2rem, 4vw, 2.5rem)", // matches section py-8 md:py-10
         }}
       >
-        {/* Background Image */}
-        <div className="absolute -inset-y-20 inset-x-0 scale-[1.08]">
-          <Image
-            src="/assets/rh_27/rh_27_folder/rh_27_bg.png"
-            alt="RocketHacks 2027 Background"
-            fill
-            className="object-cover object-center"
-            priority
-            quality={75}
-            sizes="100vw"
-            placeholder="blur"
-            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
-          />
-        </div>
-
-        {/* Gradient overlay for better text readability */}
-        <div className="absolute inset-0 z-[7] bg-gradient-to-b from-black/40 via-transparent to-black/60"></div>
-
         {/* Content - Viewport-aware spacing */}
         <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Content */}
@@ -110,7 +91,7 @@ export default function Hero() {
                   </Link>
                 ) : (
                   <p className="font-semibold text-rh-yellow/90">
-                    Registration opens soon.
+                    Registration open now
                   </p>
                 )}
                 <p

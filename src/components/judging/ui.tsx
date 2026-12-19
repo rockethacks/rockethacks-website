@@ -205,9 +205,9 @@ export function ExportButton({
 
 export function LoadingScreen({ message = 'Loading…' }: { message?: string }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#030c1b] via-[#0a1628] to-[#030c1b]">
+    <div className="min-h-screen flex items-center justify-center bg-rh-background">
       <div className="text-center space-y-3">
-        <div className="w-10 h-10 border-2 border-white/20 border-t-yellow-400 rounded-full animate-spin mx-auto" />
+        <div className="w-10 h-10 border-2 border-white/20 border-t-rh-yellow rounded-full animate-spin mx-auto" />
         <p className="text-gray-400 text-sm">{message}</p>
       </div>
     </div>

@@ -1,6 +1,5 @@
 "use client";
 import React from "react";
-import Image from "next/image";
 import {
   Accordion,
   AccordionContent,
@@ -101,33 +100,8 @@ function FAQ() {
     <div>
       <section
         id="faq"
-        className="relative text-white py-12 px-5 md:px-10 overflow-hidden"
+        className="relative text-white py-8 md:py-10 px-5 md:px-10 overflow-hidden"
       >
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/assets/rh_27/rh_27_folder/rh_27_bg.png"
-            alt="FAQ Background"
-            fill
-            className="object-cover object-center"
-            quality={85}
-            sizes="100vw"
-          />
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-rh-navy-light/85 via-rh-navy-dark/75 to-rh-background/85"></div>
-        </div>
-
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `radial-gradient(circle at 25px 25px, rgba(255, 196, 90, 0.3) 2px, transparent 0)`,
-              backgroundSize: "50px 50px",
-            }}
-          ></div>
-        </div>
-
         <div className="relative foreground-safe-content mx-auto">
           {/* Section Header */}
           <div className="text-center mb-10 animate-slide-up">

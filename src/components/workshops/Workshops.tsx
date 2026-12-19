@@ -17,20 +17,8 @@ export default function Workshops() {
     <section
       id="workshops"
       aria-labelledby="workshops-heading"
-      className="relative scroll-mt-20 overflow-hidden px-5 py-16 text-white md:px-10 xl:py-24"
+      className="relative scroll-mt-20 overflow-hidden px-5 py-8 md:py-10 text-white md:px-10"
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-rh-navy-light/80 via-rh-background/90 to-rh-navy-dark/90" />
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 25px 25px, rgba(255, 196, 90, 0.3) 2px, transparent 0)",
-            backgroundSize: "50px 50px",
-          }}
-        />
-      </div>
-
       <div className="relative mx-auto foreground-safe-content">
         <header className="mb-10 text-center md:mb-14">
           <h2

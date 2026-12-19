@@ -311,7 +311,7 @@ export default function ApplyPage() {
 
   if (!user || applicationsOpen === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#030c1b] via-[#0a1628] to-[#030c1b]">
+      <div className="min-h-screen flex items-center justify-center bg-rh-background">
         <div className="text-white">Loading...</div>
       </div>
     )
