@@ -264,7 +264,7 @@ export default function Workshops2027() {
   return (
     <div className="space-y-6">
       <article className="overflow-hidden rounded-3xl border border-white/15 bg-rh-white/5 shadow-2xl backdrop-blur-md">
-        <div className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
           <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-green-400/30 bg-green-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-green-300">
@@ -369,7 +369,7 @@ export default function Workshops2027() {
       </article>
 
       <article className="overflow-hidden rounded-3xl border border-white/15 bg-rh-white/5 shadow-2xl backdrop-blur-md">
-        <div className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
           <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-green-400/30 bg-green-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-green-300">

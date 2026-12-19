@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 import Navbar from "@/components/navbar/Navbar";
 import Hero from "@/components/hero/Hero";
@@ -41,6 +42,19 @@ export default function Home() {
 
   return (
     <div className="min-h-screen overflow-x-hidden">
+      {/* Single static background shared by every section */}
+      <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <Image
+          src="/assets/rh_27/rh_27_folder/rh_27_bg.png"
+          alt=""
+          fill
+          className="object-cover object-center"
+          priority
+          quality={75}
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/75" />
+      </div>
       <Navbar />
       <main className="relative">
         <Hero />

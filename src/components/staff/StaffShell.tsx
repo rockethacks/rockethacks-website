@@ -225,9 +225,9 @@ export function StaffShell({
   )
 }
 
-export function StaffLoadingScreen({ message = 'Loading...', isAdmin = false }: { message?: string; isAdmin?: boolean }) {
+export function StaffLoadingScreen({ message = 'Loading...' }: { message?: string }) {
   return (
-    <div className={`min-h-screen flex items-center justify-center ${isAdmin ? 'bg-[#0B1A12]' : 'bg-gradient-to-br from-[#030c1b] via-[#0a1628] to-[#030c1b]'}`}>
+    <div className="min-h-screen flex items-center justify-center bg-rh-background">
       <div className="text-white text-xl">{message}</div>
     </div>
   )

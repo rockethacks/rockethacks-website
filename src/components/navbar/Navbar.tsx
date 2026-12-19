@@ -110,8 +110,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md shadow-lg"
-      style={{ backgroundColor: "#001F02" }}
+      className="glass-strong fixed top-0 left-0 right-0 z-50 transition-all duration-300"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative flex items-center h-20">
@@ -168,14 +167,14 @@ export default function Navbar() {
           </div>
 
           {/* Keep account controls separate from the centered nav group. */}
-          <div className="absolute right-0 md:right-[140px] top-1/2 -translate-y-1/2 flex items-center gap-4">
+          <div className="absolute right-0 md:right-[140px] top-1/2 -translate-y-1/2 flex items-center gap-[70px] md:gap-4">
             {/* User Profile Dropdown - Always visible */}
             <div>
               <UserProfileDropdown />
             </div>
 
             {/* Mobile menu button */}
-            <div className="md:hidden">
+            <div className="md:hidden -mr-3">
               <button
                 onClick={toggleMenu}
                 data-mobile-menu
